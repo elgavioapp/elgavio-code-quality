@@ -1,17 +1,33 @@
 {
   "$schema": "../node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "jsx-a11y"],
+  "plugins": [
+    "react",
+    "jsx-a11y"
+  ],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",
     "react/display-name": "error",
     "react/jsx-no-constructed-context-values": "error",
     "react/no-unescaped-entities": "error",
-    "jsx-a11y/prefer-tag-over-role": "off"
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "react/forbid-dom-props": [
+      "error",
+      {
+        "forbid": [
+          {
+            "propName": "style",
+            "message": "Style with a class from a stylesheet. Inline only for data (a CSS variable the stylesheet reads) or a value the code computes per frame, with a disable comment saying which."
+          }
+        ]
+      }
+    ]
   },
   "overrides": [
     {
-      "files": ["**/*.test.tsx"],
+      "files": [
+        "**/*.test.tsx"
+      ],
       "rules": {
         "react/jsx-no-constructed-context-values": "off"
       }
