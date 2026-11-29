@@ -83,6 +83,18 @@ removed again later. It needs the whole history, so CI checks out with `fetch-de
 - run: npm run leaks
 ```
 
+## Checking a Wrangler config
+
+`elgavio-wrangler` reads `wrangler.jsonc` (or `wrangler.json`) in the current directory and fails
+unless `workers_dev` and `preview_urls` are both `false` at the top level, and no environment under
+`env` sets either one to anything else. Wrangler gives a Worker a public `workers.dev` address and
+preview URLs unless the config turns them off, and turns them back on with every deploy, so only
+the config keeps them off. `wrangler.toml` is not supported. Run it from `check`:
+
+```json
+"scripts": { "check": "… && elgavio-wrangler" }
+```
+
 ## Developing
 
 - `npm test` lints `fixture/` with both presets: `fixture/clean` must pass, and each file in
@@ -90,8 +102,9 @@ removed again later. It needs the whole history, so CI checks out with `fetch-de
   rule worth guarding: oxlint silently ignores a preset it can't load.
 - `npm run typecheck` compiles the fixture against `tsconfig/base.json`.
 - `npm test` also runs `elgavio-audit`'s decisions against made-up `npm audit --json` reports
-  (`scripts/check-audit.mjs`), and `elgavio-leaks` against throwaway repositories
-  (`scripts/check-leaks.mjs`).
+  (`scripts/check-audit.mjs`), `elgavio-leaks` against throwaway repositories
+  (`scripts/check-leaks.mjs`), and `elgavio-wrangler` against made-up configs
+  (`scripts/check-wrangler.mjs`).
 
 ## License
 

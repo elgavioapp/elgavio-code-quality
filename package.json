@@ -10,7 +10,8 @@
     "leaks",
     "oxlint",
     "prettier.json",
-    "tsconfig"
+    "tsconfig",
+    "wrangler"
   ],
   "exports": {
     "./oxlint/base.json": "./oxlint/base.json",
@@ -22,13 +23,14 @@
   },
   "bin": {
     "elgavio-audit": "audit/cli.mjs",
-    "elgavio-leaks": "leaks/cli.mjs"
+    "elgavio-leaks": "leaks/cli.mjs",
+    "elgavio-wrangler": "wrangler/cli.mjs"
   },
   "prettier": "./prettier.json",
   "scripts": {
     "typecheck": "tsc -p fixture",
     "check": "npm run format:check && npm run typecheck",
-    "test": "node scripts/check-presets.mjs && node scripts/check-audit.mjs && node scripts/check-leaks.mjs",
+    "test": "node scripts/check-presets.mjs && node scripts/check-audit.mjs && node scripts/check-leaks.mjs && node scripts/check-wrangler.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "audit": "node audit/cli.mjs",
