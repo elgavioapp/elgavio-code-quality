@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc", "import", "vitest"],
+  "plugins": ["typescript", "unicorn", "oxc", "import", "vitest", "node"],
   "rules": {
     "typescript/await-thenable": "error",
     "typescript/consistent-type-definitions": ["error", "type"],
@@ -57,6 +57,14 @@
       { "additionalTestBlockFunctions": ["beforeAll", "beforeEach", "afterAll", "afterEach"] }
     ],
     "vitest/require-mock-type-parameters": "off",
-    "vitest/valid-expect": ["error", { "maxArgs": 2 }]
-  }
+    "vitest/valid-expect": ["error", { "maxArgs": 2 }],
+    "eslint/func-style": ["error", "expression"],
+    "node/no-process-env": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.config.{ts,mts,js,mjs}", "scripts/**", "tests/**", "**/*.test.{ts,tsx}"],
+      "rules": { "node/no-process-env": "off" }
+    }
+  ]
 }
