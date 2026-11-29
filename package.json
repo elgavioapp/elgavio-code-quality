@@ -3,9 +3,11 @@
   "version": "0.13.0",
   "description": "Shared oxlint, Prettier and tsconfig presets",
   "license": "MIT",
+  "author": "Elgavio <hello@elgavio.com>",
   "type": "module",
   "files": [
     "audit",
+    "leaks",
     "oxlint",
     "prettier.json",
     "tsconfig"
@@ -19,16 +21,18 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "elgavio-audit": "audit/cli.mjs"
+    "elgavio-audit": "audit/cli.mjs",
+    "elgavio-leaks": "leaks/cli.mjs"
   },
   "prettier": "./prettier.json",
   "scripts": {
     "typecheck": "tsc -p fixture",
     "check": "npm run format:check && npm run typecheck",
-    "test": "node scripts/check-presets.mjs && node scripts/check-audit.mjs",
+    "test": "node scripts/check-presets.mjs && node scripts/check-audit.mjs && node scripts/check-leaks.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "audit": "node audit/cli.mjs"
+    "audit": "node audit/cli.mjs",
+    "leaks": "node leaks/cli.mjs"
   },
   "peerDependencies": {
     "oxlint": "^1.76.0",

@@ -63,6 +63,26 @@ may take a dependent's major bump, and remove the entry), or once the advisory n
 the project, so it can't outlive its reason. npm's own `fixAvailable` isn't asked: it can read
 `true` where `npm audit fix` leaves the advisory in place.
 
+## Checking a public history
+
+`elgavio-leaks` reads every commit of the repository and fails on what a public history shouldn't
+carry: an author or committer other than `package.json`'s `author` (GitHub's `[bot]` accounts and
+its pull-request merge commits aside), a `Co-Authored-By` trailer, or an absolute path into a home
+directory (under `Users` or `home`, on any drive) in a message or an added line, including one
+removed again later. It needs the whole history, so CI checks out with `fetch-depth: 0`:
+
+```json
+"author": "Your Name <you@example.com>",
+"scripts": { "leaks": "elgavio-leaks" }
+```
+
+```yaml
+- uses: actions/checkout@v7
+  with:
+    fetch-depth: 0
+- run: npm run leaks
+```
+
 ## Developing
 
 - `npm test` lints `fixture/` with both presets: `fixture/clean` must pass, and each file in
@@ -70,7 +90,8 @@ the project, so it can't outlive its reason. npm's own `fixAvailable` isn't aske
   rule worth guarding: oxlint silently ignores a preset it can't load.
 - `npm run typecheck` compiles the fixture against `tsconfig/base.json`.
 - `npm test` also runs `elgavio-audit`'s decisions against made-up `npm audit --json` reports
-  (`scripts/check-audit.mjs`).
+  (`scripts/check-audit.mjs`), and `elgavio-leaks` against throwaway repositories
+  (`scripts/check-leaks.mjs`).
 
 ## License
 
