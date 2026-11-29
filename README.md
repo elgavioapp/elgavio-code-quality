@@ -26,6 +26,9 @@ plugin) only in Next.js ones, always on top of `base.json`. Keep your own `ignor
 }
 ```
 
+`base.json` also loads a small JS plugin of rules oxlint lacks natively: `elgavio/disable-reason`
+requires a reason on every disable comment (`oxlint-disable-next-line <rule> -- <reason>`).
+
 A rule set locally replaces the preset's options for that rule, so adding your own
 `no-restricted-imports` pattern means repeating the preset's `index` pattern alongside it.
 
