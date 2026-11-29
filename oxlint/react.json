@@ -1,9 +1,6 @@
 {
   "$schema": "../node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "react",
-    "jsx-a11y"
-  ],
+  "plugins": ["react", "jsx-a11y"],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",
@@ -25,9 +22,7 @@
   },
   "overrides": [
     {
-      "files": [
-        "**/*.test.tsx"
-      ],
+      "files": ["**/*.test.tsx"],
       "rules": {
         "react/jsx-no-constructed-context-values": "off"
       }
